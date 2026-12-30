@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"expvar"
 	"net/http"
 	_ "net/http/pprof"
@@ -34,7 +35,7 @@ func main() {
 	logger.SetLevel(cfg.LogLevel)
 	mqtt.Start(cfg.MQTT)
 
-	denon.Start(cfg.Denon.IP + ":23")
+	denon.Start(context.Background(), cfg.Denon.IP + ":23")
 
 	expvar.Publish("denonState", expvar.Func(func() any {
 		return denon.GetState()
